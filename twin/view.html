@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>青岛科技大学 · 崂山校区 | 数字校园漫游</title>
+<style>/* CSS */</style>
+</head>
+<body>
+<main id="stage" aria-label="三维地形视口">
+<canvas id="map" aria-label="校园三维模型，可拖动旋转、滚轮缩放"></canvas>
+<div id="tags"></div><div id="tip" hidden></div>
+</main>
+<header>
+<div id="brand">
+<img src="mark.svg" alt="山海校园图标" width="60" height="60" draggable="false">
+<div><h1>青岛科技大学 <span>崂山校区</span></h1><p>数字校园漫游 <b></b> LAOSHAN CAMPUS</p></div>
+</div>
+<div id="lookup" class="glass">
+<div id="field"><i data-i="search"></i><input id="query" autocomplete="off" aria-label="搜索校园地点" placeholder="搜索楼宇、校门或场地"><kbd>/</kbd><button id="clear" data-i="close" title="清除" hidden></button></div>
+<section id="results" hidden></section>
+</div>
+</header>
+<div id="actions" class="glass">
+<button id="layers" data-i="layers" aria-expanded="false" title="地图图层"><span>图层</span></button>
+<em></em><button id="info" data-i="info" title="数据说明"></button><button id="full" data-i="full" title="全屏"></button>
+</div>
+<section id="panel" class="glass dialog" hidden>
+<div class="row"><strong>地图图层</strong><button data-close data-i="close" title="关闭"></button></div>
+<div id="options"></div>
+<div class="row"><strong>地形起伏</strong><output id="ratio">1.0×</output></div>
+<input type="range" aria-label="地形起伏倍数" id="factor" min="1" max="3" step=".1" value="1.0">
+<div class="row muted"><span>原比例 1×</span><span>增强 3×</span></div>
+</section>
+<section id="about" class="glass dialog" hidden>
+<div class="row"><strong>三维地形说明</strong><button data-close data-i="close" title="关闭"></button></div>
+<p>底图包含 42 个建筑轮廓，归为 36 组楼宇与设施，另有 7 处校门或通道参考点。开启等高线可见校区参考边界。</p>
+<p>高程来自 Mapzen Terrain Tiles（Terrarium），源像素间隔约 15 米。地形默认放大 1.0 倍，可在「图层」调回原比例。高程读数始终显示未放大的参考值。</p>
+<p>楼高、立面、树木、远山与球场均为示意，天空及材质来自 Poly Haven，并非本校实拍；橙色屋顶为待校准轮廓。模型不表示现行通行状态或测绘成果。</p>
+<p class="muted">© OpenStreetMap contributors · ODbL 1.0 · openstreetmap.org/copyright<br>Mapzen / USGS · Three.js</p>
+</section>
+<button id="north" title="正北朝上" aria-label="正北朝上"><svg viewBox="0 0 76 76" width="76" height="76">
+<circle cx="38" cy="38" r="26" stroke="#567a7355" fill="#ffffff80"/>
+<circle cx="38" cy="38" r="23" stroke="#567a7399" stroke-dasharray="1 5.021" fill="none"/>
+<path d="M38 18 46 44 38 39 30 44Z" fill="#d86546"/><path d="M38 58 46 44 38 39 30 44Z" fill="#194d49"/>
+<text x="38" y="10" text-anchor="middle" font-size="12" fill="#183e39" font-weight="700">N</text></svg></button>
+<aside id="detail" class="glass" hidden>
+<div class="row"><strong id="name"></strong><button id="dismiss" data-i="close" title="取消选择"></button></div>
+<p id="desc"></p>
+</aside>
+<div id="zoom" class="glass">
+<button id="home" data-i="home" title="回到全景 (R)"></button><em></em>
+<button id="plus" data-i="plus" title="放大"></button><button id="minus" data-i="minus" title="缩小"></button>
+</div>
+<div id="legend"><div id="measure"><div id="scale"></div><span id="alt"></span></div>
+<div id="guide"><i data-i="mouse"></i>拖动旋转 · 右键平移 · 滚轮缩放 · F 漫游</div><div id="touch">单指旋转　双指平移或缩放</div></div>
+<button id="fly" class="glass">自由漫游</button>
+<div id="pad" class="glass"><button id="walk">落地</button><button data-key="KeyA">左</button><button data-key="KeyW">进</button><button data-key="KeyS">退</button><button data-key="KeyD">右</button><button data-key="KeyE">升</button><button data-key="KeyQ">降</button></div>
+<footer class="glass">
+<nav aria-label="视角">
+<button data-view="home" data-i="cube" aria-pressed="true">全景</button>
+<button data-view="top" data-i="top">俯瞰</button>
+<button data-view="south">南区</button><button data-view="north">北区</button><button data-view="east">东区</button>
+</nav><em></em><button id="orbit" data-i="orbit" title="自动环绕" aria-pressed="false"></button>
+</footer>
+<div id="credit">© OpenStreetMap contributors · Mapzen / USGS</div>
+<div id="load">正在构建校园地形…</div>
+<script>/* BUNDLE */</script>
+</body></html>

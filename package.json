@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "playwright": "1.56.1"
+  },
+  "name": "qust-laoshan-campus",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "node tools/packTwin.cjs",
+    "test": "npm run build && node tools/seeTwin.cjs all"
+  }
+}
