@@ -10,7 +10,8 @@ const html=read('twin/view.html')
   .replace('/* CSS */',()=>read('twin/view.css'))
   .replace('/* BUNDLE */',()=>bundle)
   .replace('</head>',()=>'<!-- Three.js\n'+read('node_modules/three/LICENSE')+'-->\n</head>');
-const dst='campus.html';
+const dst=process.argv.includes('--pages')?'docs/index.html':'campus.html';
+if(dst.startsWith('docs/'))fs.mkdirSync('docs',{recursive:true});
 fs.writeFileSync(dst,html);
 console.log(dst,fs.statSync(dst).size,'bytes');
 

@@ -2,7 +2,7 @@
 
 基于 Three.js 的非官方校园可视化项目。在空中俯瞰崂山校区，搜索图书馆、教学楼和校门，或降落到校园道路上，以行人视角探索。
 
-**[下载离线版 ZIP](https://github.com/114514mbnb/qust-laoshan-campus/releases/latest/download/qust-campus.zip)** · [版本记录](https://github.com/114514mbnb/qust-laoshan-campus/releases)
+**[在线漫游](https://114514mbnb.github.io/qust-laoshan-campus/)** · **[下载离线版 ZIP](https://github.com/114514mbnb/qust-laoshan-campus/releases/latest/download/qust-campus.zip)** · [版本记录](https://github.com/114514mbnb/qust-laoshan-campus/releases)
 
 ![校园鸟瞰](preview/home.jpg)
 
@@ -24,7 +24,7 @@
     npm ci
     npm run build
 
-输出为 campus.html。仓库已包含构建所需数据和材质。安装 Chrome 后可运行 npm test，使用 Playwright 离线检查漫游、落地、视角切换、地点搜索与手机布局，截图保存在 preview/。
+输出为 campus.html。发布到 GitHub Pages 时执行 npm run build -- --pages，将更新后的 docs/index.html 提交到 main 分支。仓库已包含构建所需数据和材质。安装 Chrome 后可运行 npm test，使用 Playwright 离线检查漫游、落地、视角切换、地点搜索与手机布局，截图保存在 preview/。
 
 | 文件 | 用途 |
 | --- | --- |
